@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iron Wolf — O Personal Trainer do Futuro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400&family=Barlow+Condensed:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #AAFF00;
+    --green-dim: #7ACC00;
+    --green-glow: rgba(170,255,0,0.18);
+    --bg: #0A0A0A;
+    --bg2: #111111;
+    --bg3: #161616;
+    --surface: #1A1A1A;
+    --surface2: #222222;
+    --border: rgba(170,255,0,0.15);
+    --border-dim: rgba(255,255,255,0.07);
+    --text: #FFFFFF;
+    --text-muted: rgba(255,255,255,0.5);
+    --text-dim: rgba(255,255,255,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 68px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border-dim);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-logo span { color: var(--green); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--green); }
+
+  .nav-cta {
+    background: var(--green);
+    color: #000;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 48px 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(170,255,0,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(170,255,0,0.04) 0%, transparent 60%),
+      linear-gradient(180deg, #0A0A0A 0%, #0D0D0D 100%);
+    z-index: 0;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 24px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--green);
+  }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .hero-headline .green { color: var(--green); }
+
+  .hero-sub-headline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 44px;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green);
+    color: #000;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    border-radius: 2px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: #fff;
+    transform: translateY(-1px);
+  }
+
+  .btn-primary svg { width: 14px; height: 14px; }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 16px 0;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .btn-secondary:hover { color: var(--text); }
+
+  .hero-urgency {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .urgency-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ── HERO RIGHT ── */
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-app-mockup {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .mockup-phone {
+    background: var(--surface);
+    border: 1px solid var(--border-dim);
+    border-radius: 24px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mockup-phone::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 30%; right: 30%;
+    height: 1px;
+    background: var(--green);
+    opacity: 0.6;
+  }
+
+  .mockup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .mockup-greeting {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .mockup-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .mockup-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 900;
+    color: #000;
+  }
+
+  .ai-banner {
+    background: rgba(170,255,0,0.08);
+    border: 0.5px solid rgba(170,255,0,0.3);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ai-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--green);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: #000;
+    flex-shrink: 0;
+  }
+
+  .ai-text { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+  .ai-text strong { color: var(--green); font-weight: 700; }
+
+  .mockup-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    background: var(--bg3);
+    border: 0.5px solid var(--border-dim);
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-value span { color: var(--green); }
+  .stat-unit { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+
+  .mockup-exercise {
+    background: var(--bg3);
+    border: 0.5px solid var(--border-dim);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .ex-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .ex-name {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .ex-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--green-glow);
+    color: var(--green);
+    border: 0.5px solid rgba(170,255,0,0.3);
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  .ex-progress {
+    height: 3px;
+    background: var(--surface2);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .ex-progress-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 2px;
+    width: 73%;
+    position: relative;
+  }
+
+  .ex-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .ex-meta strong { color: var(--text-muted); }
+
+  .mockup-cta {
+    background: var(--green);
+    color: #000;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 13px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  /* Floating cards */
+  .float-card {
+    position: absolute;
+    background: var(--surface);
+    border: 0.5px solid rgba(170,255,0,0.2);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 11px;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .float-card-1 {
+    top: 10%;
+    left: -80px;
+    animation-delay: 0s;
+  }
+
+  .float-card-2 {
+    bottom: 15%;
+    right: -60px;
+    animation-delay: 2s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .fc-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 4px;
+  }
+
+  .fc-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .fc-sub { font-size: 10px; color: var(--text-dim); margin-top: 2px; }
+
+  /* ── SECTION COMMONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--green);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 68px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 20px;
+  }
+
+  .section-title .green { color: var(--green); }
+
+  .section-desc {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 540px;
+  }
+
+  /* ── DOR ── */
+  .pain-section {
+    padding: 100px 0;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    border-top: 0.5px solid var(--border-dim);
+    border-bottom: 0.5px solid var(--border-dim);
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .pain-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pain-item {
+    display: flex;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 0.5px solid var(--border-dim);
+  }
+
+  .pain-item:first-child { border-top: 0.5px solid var(--border-dim); }
+
+  .pain-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--border-dim);
+    line-height: 1;
+    min-width: 48px;
+  }
+
+  .pain-text { flex: 1; }
+
+  .pain-text h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .pain-text p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .pain-cta-block { margin-top: 36px; }
+
+  .pain-cta-label {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+
+  /* ── FEATURES ── */
+  .features-section { padding: 100px 0; }
+
+  .features-header {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+
+  .features-header .section-eyebrow {
+    justify-content: center;
+  }
+
+  .features-header .section-eyebrow::before { display: none; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border-dim);
+    border: 0.5px solid var(--border-dim);
+  }
+
+  .feature-card {
+    background: var(--bg);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .feature-card:hover {
+    background: var(--bg2);
+  }
+
+  .feature-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--green);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .feature-card:hover::after { transform: scaleX(1); }
+
+  .feat-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--green-glow);
+    border: 0.5px solid rgba(170,255,0,0.3);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 18px;
+  }
+
+  .feat-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .feat-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .feat-tag {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    border-top: 1px solid rgba(170,255,0,0.3);
+    padding-top: 12px;
+  }
+
+  .features-cta { text-align: center; margin-top: 56px; }
+
+  /* ── MANIFESTO ── */
+  .manifesto-section {
+    padding: 100px 0;
+    background: var(--bg2);
+    border-top: 0.5px solid var(--border-dim);
+    border-bottom: 0.5px solid var(--border-dim);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .manifesto-bg-text {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 300px;
+    color: rgba(170,255,0,0.03);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.05em;
+    user-select: none;
+  }
+
+  .manifesto-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .manifesto-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 32px;
+  }
+
+  .manifesto-quote .green { color: var(--green); }
+
+  .manifesto-body {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 48px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ── FAQ ── */
+  .faq-section { padding: 100px 0; }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .faq-list { display: flex; flex-direction: column; gap: 0; }
+
+  .faq-item {
+    border-bottom: 0.5px solid var(--border-dim);
+    padding: 28px 0;
+    cursor: pointer;
+  }
+
+  .faq-item:first-child { border-top: 0.5px solid var(--border-dim); }
+
+  .faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .faq-q h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+
+  .faq-icon {
+    width: 24px;
+    height: 24px;
+    border: 0.5px solid var(--border-dim);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+    color: var(--green);
+    transition: transform 0.3s;
+  }
+
+  .faq-a {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-top: 14px;
+    display: none;
+  }
+
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); border-color: var(--green); }
+  .faq-item.open .faq-q h3 { color: var(--green); }
+
+  .faq-cta-block {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 40px;
+    position: sticky;
+    top: 100px;
+  }
+
+  .faq-cta-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+
+  .faq-cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 16px;
+  }
+
+  .faq-cta-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 28px;
+  }
+
+  .email-form { display: flex; flex-direction: column; gap: 10px; }
+
+  .email-input {
+    background: var(--bg3);
+    border: 0.5px solid var(--border-dim);
+    border-radius: 2px;
+    padding: 14px 16px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .email-input::placeholder { color: var(--text-dim); }
+  .email-input:focus { border-color: rgba(170,255,0,0.4); }
+
+  .form-note {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    padding: 120px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-top: 0.5px solid var(--border-dim);
+  }
+
+  .final-cta-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(170,255,0,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .final-cta-content { position: relative; z-index: 1; }
+
+  .final-cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 8vw, 110px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+  }
+
+  .final-cta-title .green { color: var(--green); }
+
+  .final-cta-desc {
+    font-size: 18px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto 48px;
+  }
+
+  .final-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 480px;
+    margin: 0 auto 16px;
+  }
+
+  .final-form .email-input { flex: 1; }
+
+  .final-urgency {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 0.5px solid var(--border-dim);
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .footer-logo span { color: var(--green); }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--green);
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 20s linear infinite;
+  }
+
+  .ticker-inner span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    color: #000;
+    padding: 0 32px;
+  }
+
+  .ticker-inner span::after {
+    content: '◆';
+    margin-left: 32px;
+    font-size: 8px;
+    vertical-align: middle;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .fade-up:nth-child(1) { animation-delay: 0.1s; }
+  .fade-up:nth-child(2) { animation-delay: 0.2s; }
+  .fade-up:nth-child(3) { animation-delay: 0.3s; }
+  .fade-up:nth-child(4) { animation-delay: 0.4s; }
+  .fade-up:nth-child(5) { animation-delay: 0.5s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero-right { display: none; }
+    .container { padding: 0 24px; }
+    .pain-grid, .faq-grid { grid-template-columns: 1fr; gap: 48px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .final-form { flex-direction: column; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .float-card { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">IRON<span>WOLF</span></div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#manifesto">Manifesto</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#final-cta" class="nav-cta">Acesso Beta</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow fade-up">Beta exclusivo — vagas limitadas</div>
+      <h1 class="hero-headline fade-up">
+        Você não<br>
+        precisa de um<br>
+        personal.<br>
+        <span class="green">Precisa de algo<br>melhor.</span>
+      </h1>
+      <p class="hero-desc fade-up">Iron Wolf é o primeiro app de fitness com IA treinada nos estudos científicos mais validados do mundo. Treinos personalizados. Nutrição inteligente. Correção de exercícios em tempo real.</p>
+      <div class="hero-actions fade-up">
+        <a href="#final-cta" class="btn-primary">
+          Quero acesso antecipado
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#features" class="btn-secondary">Ver o app ↓</a>
+      </div>
+      <div class="hero-urgency fade-up">
+        <span class="urgency-dot"></span>
+        Vagas limitadas para o beta. Garanta a sua agora.
+      </div>
+    </div>
+
+    <!-- App Mockup -->
+    <div class="hero-right">
+      <div class="hero-app-mockup">
+        <div class="float-card float-card-1">
+          <div class="fc-label">Calorias hoje</div>
+          <div class="fc-val">2.140</div>
+          <div class="fc-sub">Meta: 2.400 kcal</div>
+        </div>
+        <div class="mockup-phone">
+          <div class="mockup-header">
+            <div>
+              <div class="mockup-greeting">Bom dia,</div>
+              <div class="mockup-name">Alcateia 🐺</div>
+            </div>
+            <div class="mockup-avatar">IW</div>
+          </div>
+          <div class="ai-banner">
+            <div class="ai-icon">IA</div>
+            <div class="ai-text"><strong>Seu treino de hoje está pronto.</strong><br>Baseado no seu histórico e recuperação muscular, hoje é dia de Peito + Tríceps.</div>
+          </div>
+          <div class="mockup-stats">
+            <div class="stat-card">
+              <div class="stat-label">Série atual</div>
+              <div class="stat-value">3<span>/5</span></div>
+              <div class="stat-unit">Supino reto</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Carga IA</div>
+              <div class="stat-value"><span>+</span>5<span>kg</span></div>
+              <div class="stat-unit">Progressão semanal</div>
+            </div>
+          </div>
+          <div class="mockup-exercise">
+            <div class="ex-top">
+              <span class="ex-name">Supino Inclinado</span>
+              <span class="ex-badge">Em execução</span>
+            </div>
+            <div class="ex-progress"><div class="ex-progress-fill"></div></div>
+            <div class="ex-meta">
+              <span><strong>Reps:</strong> 8/10</span>
+              <span><strong>Carga:</strong> 70kg</span>
+              <span><strong>Rest:</strong> 90s</span>
+            </div>
+          </div>
+          <div class="mockup-cta">Iniciar próxima série →</div>
+        </div>
+        <div class="float-card float-card-2">
+          <div class="fc-label">Streak</div>
+          <div class="fc-val">19d</div>
+          <div class="fc-sub">Recorde: 21 dias</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Personal IA</span>
+    <span>Correção por vídeo</span>
+    <span>Nutrição integrada</span>
+    <span>Progressão científica</span>
+    <span>Avaliação por imagem</span>
+    <span>Comunidade</span>
+    <span>Personal IA</span>
+    <span>Correção por vídeo</span>
+    <span>Nutrição integrada</span>
+    <span>Progressão científica</span>
+    <span>Avaliação por imagem</span>
+    <span>Comunidade</span>
+  </div>
+</div>
+
+<!-- DOR -->
+<section class="pain-section">
+  <div class="container">
+    <div class="pain-grid">
+      <div>
+        <div class="section-eyebrow">O problema</div>
+        <h2 class="section-title">Todo mundo quer resultado.<br><span class="green">Quase ninguém<br>sabe o que faz.</span></h2>
+        <p class="section-desc">Você já pesquisou treino no YouTube e saiu mais confuso. Seguiu planilha genérica que não mudou nada. Pagou caro por um personal que some no WhatsApp. O problema não é esforço. É falta de direção.</p>
+        <div class="pain-cta-block">
+          <div class="pain-cta-label">A solução chegou</div>
+          <a href="#final-cta" class="btn-primary">
+            Chega de treinar no escuro
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="pain-items">
+        <div class="pain-item">
+          <div class="pain-num">01</div>
+          <div class="pain-text">
+            <h3>Execução errada</h3>
+            <p>Sem orientação visual em tempo real, cada rep errada é um passo em direção à lesão — não ao resultado.</p>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-num">02</div>
+          <div class="pain-text">
+            <h3>Progressão inexistente</h3>
+            <p>Planilha genérica não aprende com o seu corpo. Você estagna. Meses de treino sem evoluir uma linha.</p>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-num">03</div>
+          <div class="pain-text">
+            <h3>Personal caro e ausente</h3>
+            <p>R$300 por hora. Só 2x por semana. E ele não está lá quando você mais precisa — na hora do treino.</p>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-num">04</div>
+          <div class="pain-text">
+            <h3>Nutrição no achismo</h3>
+            <p>Sem saber o que comer, o treino não fecha. Resultado zero, mesmo dando tudo na academia.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-eyebrow">O que o Iron Wolf entrega</div>
+      <h2 class="section-title">Tecnologia de ponta.<br><span class="green">Sem complicação.</span></h2>
+      <p class="section-desc" style="margin: 0 auto;">Cada feature foi construída com um único objetivo — fazer você evoluir mais rápido, com mais segurança e sem depender de ninguém.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feat-icon">🧠</div>
+        <div class="feat-name">Personal IA</div>
+        <div class="feat-desc">Treinos criados para o seu corpo, objetivo e histórico — alimentados pelos estudos mais recentes da ciência do esporte.</div>
+        <div class="feat-tag">Powered by ciência</div>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">📸</div>
+        <div class="feat-name">Avaliação por imagem</div>
+        <div class="feat-desc">A IA analisa seu corpo e monta o ponto de partida ideal. Sem achismo, sem avaliação genérica de academia.</div>
+        <div class="feat-tag">Computer vision</div>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🎯</div>
+        <div class="feat-name">Correção de execução</div>
+        <div class="feat-desc">Grave o exercício. A IA analisa o movimento em tempo real e corrige antes que a lesão apareça.</div>
+        <div class="feat-tag">Análise por vídeo</div>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">📈</div>
+        <div class="feat-name">Progressão inteligente</div>
+        <div class="feat-desc">O app aprende com você e ajusta carga, volume e intensidade automaticamente. Sem platôs, sem estagnação.</div>
+        <div class="feat-tag">Adaptação contínua</div>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🥗</div>
+        <div class="feat-name">Nutrição integrada</div>
+        <div class="feat-desc">Registre refeições com uma foto. A IA calcula macros e alinha tudo com o seu treino do dia.</div>
+        <div class="feat-tag">Registro por foto</div>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-name">Adaptação de exercícios</div>
+        <div class="feat-desc">Sem equipamento? Lesionado? O app adapta o treino na hora, sem perder eficiência nem progressão.</div>
+        <div class="feat-tag">Zero desculpa</div>
+      </div>
+    </div>
+    <div class="features-cta">
+      <a href="#final-cta" class="btn-primary">
+        Quero testar tudo antes de todo mundo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto-section" id="manifesto">
+  <div class="manifesto-bg-text">WOLF</div>
+  <div class="container">
+    <div class="manifesto-inner">
+      <div class="section-eyebrow" style="justify-content:center; margin-bottom:24px;">
+        <span>Manifesto</span>
+      </div>
+      <h2 class="manifesto-quote">
+        A alcateia<br>não espera.<br>
+        <span class="green">Você vai?</span>
+      </h2>
+      <p class="manifesto-body">O Iron Wolf não foi feito para quem treina quando dá vontade. Foi feito para quem decide evoluir — e não aceita menos do que isso.<br><br>Você não precisa de sorte. Não precisa de genética privilegiada. Você precisa do sistema certo. Os primeiros membros do beta estão moldando o futuro do fitness.</p>
+      <a href="#final-cta" class="btn-primary">
+        Fazer parte da alcateia
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="faq-grid">
+      <div>
+        <div class="section-eyebrow">Dúvidas</div>
+        <h2 class="section-title" style="margin-bottom:40px;">Perguntas<br><span class="green">frequentes.</span></h2>
+        <div class="faq-list">
+          <div class="faq-item open">
+            <div class="faq-q">
+              <h3>Funciona para iniciantes?</h3>
+              <div class="faq-icon">+</div>
+            </div>
+            <div class="faq-a">Sim. A IA parte do zero com você. Não importa se você nunca pisou numa academia — o Iron Wolf constrói sua base do jeito certo, desde o primeiro treino.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">
+              <h3>E se eu for avançado?</h3>
+              <div class="faq-icon">+</div>
+            </div>
+            <div class="faq-a">Melhor ainda. A IA usa periodização baseada em evidência científica e progressão de carga adaptativa. Você terá um nível de precisão que a maioria dos personais não entrega.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">
+              <h3>É seguro usar IA para corrigir execução?</h3>
+              <div class="faq-icon">+</div>
+            </div>
+            <div class="faq-a">A análise de movimento do Iron Wolf foi desenvolvida com base em biomecânica validada. Ela identifica padrões de risco antes que virem lesão — e isso vale mais do que qualquer espelho na academia.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">
+              <h3>Quando o beta começa?</h3>
+              <div class="faq-icon">+</div>
+            </div>
+            <div class="faq-a">Em breve. Quem se cadastrar agora entra na fila de prioridade e será o primeiro a receber acesso — antes de qualquer anúncio público.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">
+              <h3>Ainda com dúvidas?</h3>
+              <div class="faq-icon">+</div>
+            </div>
+            <div class="faq-a">Garanta seu lugar e descubra na prática. O beta é gratuito. Sem cartão de crédito, sem compromisso — só resultados.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA CARD -->
+      <div>
+        <div class="faq-cta-block">
+          <div class="faq-cta-eyebrow">Acesso beta — gratuito</div>
+          <h3 class="faq-cta-title">Garanta seu<br>lugar agora.</h3>
+          <p class="faq-cta-desc">Entre na lista de prioridade e seja um dos primeiros a treinar com o Iron Wolf. Vagas limitadas — quando fechar, fecha.</p>
+          <div class="email-form">
+            <input class="email-input" type="email" placeholder="Seu melhor e-mail">
+            <button class="btn-primary" style="width:100%; justify-content:center;" onclick="handleSubmit(this)">
+              Garantir acesso antecipado →
+            </button>
+            <div class="form-note">Sem cartão de crédito. Sem compromisso. Só resultados.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="final-cta">
+  <div class="final-cta-bg"></div>
+  <div class="container">
+    <div class="final-cta-content">
+      <div class="section-eyebrow" style="justify-content:center; margin-bottom:20px;">
+        <span>O lobo não espera</span>
+      </div>
+      <h2 class="final-cta-title">
+        E você?<br>
+        <span class="green">Vai ficar<br>pra trás?</span>
+      </h2>
+      <p class="final-cta-desc">Enquanto você lê isso, outros estão garantindo o acesso antecipado. O beta tem vagas limitadas. Quando fechar, fecha.</p>
+      <div class="final-form">
+        <input class="email-input" type="email" placeholder="Seu melhor e-mail" id="final-email">
+        <button class="btn-primary" onclick="handleSubmit(this)">
+          Entrar →
+        </button>
+      </div>
+      <div class="final-urgency">
+        <span class="urgency-dot" style="display:inline-block"></span>
+        &nbsp;Cadastre seu e-mail e seja o primeiro a treinar com o Iron Wolf
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">IRON<span>WOLF</span></div>
+  <div class="footer-copy">© 2025 Iron Wolf. Todos os direitos reservados.</div>
+</footer>
+
+<script>
+  // FAQ toggle
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Form submit
+  function handleSubmit(btn) {
+    const form = btn.closest('.email-form, .final-form');
+    const input = form ? form.querySelector('input[type="email"]') : null;
+    if (input && !input.value.includes('@')) {
+      input.style.borderColor = 'rgba(255,80,80,0.5)';
+      input.focus();
+      return;
+    }
+    btn.textContent = '✓ Cadastrado! Aguarde o acesso.';
+    btn.style.background = '#fff';
+    btn.style.cursor = 'default';
+    if (input) input.disabled = true;
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature-card, .pain-item, .stat-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
